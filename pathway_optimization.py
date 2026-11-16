@@ -14,13 +14,22 @@ COURSES = {
     "STAT3201": {"hours": 4, "prereqs": ["MATH1151"]}
 }
 
+SPECIALIZATIONS = {
+    0: "Social_Science",
+    1: "Biomedical",
+    2: "Business",
+    3: "Data_Visualization",
+    4: "Computational"
+}
+
 
 @dataclass
 class Student:
     student_id: int
     incoming_credits: dict[str, int]
     credit_hours: int
-
+    specialization: int
+    
     def has_credit(self, course):
         return self.incoming_credits.get(course, 0) == 1
 
@@ -59,7 +68,12 @@ in the catalog
 """
 
 
-def generate_record(student_id, target_hours, catalog=COURSES, eligible_courses=None, rng=None):
+def generate_record(student_id, 
+                    target_hours,
+                    specialization,
+                    catalog=COURSES,
+                    eligible_courses=None, 
+                    rng=None):
     rng = rng or random.RANDOM()
 
     eligible = (
@@ -109,13 +123,15 @@ def generate_record(student_id, target_hours, catalog=COURSES, eligible_courses=
 
     return Student(student_id=student_id,
                    incoming_credits=incoming,
-                   credit_hours=total_hours)
+                   credit_hours=total_hours,
+                   specialization=specialization)
 
 
 def generate_students(
     student_count,
     credit_levels,
     catalog=COURSES,
+    specializations=SPECIALIZATIONS
     seed=123456778,
     eligible_courses=None
 ):
@@ -131,10 +147,12 @@ def generate_students(
             extra = 0
         level_count = students_per_level + extra
         for _ in range(level_count):
+            stu_specialization = rng.choice(list(specializations))
             student = generate_record(
                 student_id=len(students),
                 target_hours=target,
                 catalog=catalog,
+                specialization=stu_specialization
                 rng=rng,
                 eligible_courses=eligible_courses)
             students.append(student)
