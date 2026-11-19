@@ -17,8 +17,34 @@ COURSES = {
     "STAT3201": {
         "hours": 4,
         "prereqs": ["MATH1151"]
+    },
+    "WORLD1": {
+        "hours": 4,
+        "prereqs": []
+    },
+    "WORLD2": {
+        "hours": 4,
+        "prereqs": ["WORLD1"]
+    },
+    "WORLD3": {
+        "hours": 4,
+        "prereqs": ["WORLD1", "WORLD2"]
     }
 }
+
+# --------------------------------------------------
+# Courses a student can come in with
+# --------------------------------------------------
+
+ELIGIBLE_COURSES = [
+    "MATH1151",
+    "MATH1152",
+    "STAT3201",
+    "CSE2221",
+    "WORLD1",
+    "WORLD2",
+    "WORLD3"
+]
 
 
 # --------------------------------------------------
