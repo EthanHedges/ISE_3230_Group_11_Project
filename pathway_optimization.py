@@ -76,6 +76,7 @@ SPECIALIZATIONS = {
 SPECIALIZATION_REQUIREMENTS = {
     # Social_science
     0: {
+        "required":[],
         "groups": [
             {
                 "name": "Overview_Research_Methods",
