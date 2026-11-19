@@ -33,6 +33,16 @@ COURSES = {
 }
 
 # --------------------------------------------------
+# Courses every student requires
+# --------------------------------------------------
+
+SHARED_REQUIREMENTS = [
+    "WORLD1",
+    "WORLD2",
+    "WORLD3",
+]
+
+# --------------------------------------------------
 # Courses a student can come in with
 # --------------------------------------------------
 
@@ -64,11 +74,25 @@ SPECIALIZATIONS = {
 # Replace these with actual requirements later.
 
 SPECIALIZATION_REQUIREMENTS = {
-    0: ["MATH1151"],
-    1: ["MATH1151", "STAT3201"],
-    2: ["MATH1151"],
-    3: ["MATH1151", "STAT3201"],
-    4: ["MATH1151", "STAT3201"]
+    # Social_science
+    0: {
+        "groups": [
+            {
+                "name": "Overview_Research_Methods",
+                "courses": ["COMM3160", "POLISCI4781", "PSYCH2300", "SOCIOL3487"],
+                "choose": 1
+            }
+        ]
+    },
+    # TODO: Make the ones below look like the one above and add the courses.
+    # Biomedical
+    1: {},
+    # Business
+    2: {},
+    # Data Visualization
+    3: {},
+    # Computational
+    4: {}
 }
 
 
@@ -262,9 +286,13 @@ def build_model(
     incoming = student.incoming_credits
 
     # Select requirements for this specialization.
-    required = SPECIALIZATION_REQUIREMENTS[
+    spec_req = SPECIALIZATION_REQUIREMENTS[
         student.specialization
     ]
+
+    required = set(SHARED_REQUIREMENTS)
+
+    required.update(spec_req["required"])
 
     # x[c,t] = 1 if course c is taken in semester t.
     x = model.addVars(
@@ -286,12 +314,15 @@ def build_model(
     # Incoming-credit courses cannot be retaken.
     # ----------------------------------------------
 
-    for c in courses:
+    for course in courses:
+        total = 0
+
+        for t in semesters:
+            total += x[course, t]
+
         model.addConstr(
-            gp.quicksum(
-                x[c, t] for t in semesters
-            ) <= 1 - incoming[c],
-            name=f"course_once_{c}"
+            total <= 1 - incoming[course],
+            name=f"course_once_{course}"
         )
 
     # ----------------------------------------------
@@ -299,47 +330,67 @@ def build_model(
     # unless incoming credit already satisfies them.
     # ----------------------------------------------
 
-    for c in required:
+    for course in required:
+        # build all required courses by semester
+        total = gp.quicksum(x[course, t] for t in semesters)
+        # ensures that a course they came with credit for don't appear.
         model.addConstr(
-            gp.quicksum(
-                x[c, t] for t in semesters
-            ) == 1 - incoming[c],
+            total == 1 - incoming[course],
             name=f"required_{c}"
         )
 
     # ----------------------------------------------
-    # Constraint 3: Prerequisites must be satisfied.
+    # Constraint 3: Specialization requirements must
+    # be taken unless incoming credit.
     # ----------------------------------------------
 
-    for c in courses:
-        for p in catalog[c]["prereqs"]:
-            for t in semesters:
+    for group in spec_requirements["groups"]:
+        completed = 0
 
+        for course in group["courses"]:
+            # the incoming courses were done already
+            completed += incoming[courses]
+            # group up all the rest
+            for t in semesters:
+                completed += x[course, t]
+        model.addConstr(
+            completed >= group["choose"],
+            name=group["name"]
+        )
+
+    # ----------------------------------------------
+    # Constraint 4: Prerequisites must be satisfied.
+    # ----------------------------------------------
+
+    for course in courses:
+        for prereq in catalog[course]["prereqs"]:
+            for t in semesters:
+                completed = incoming[prereq]
+
+                for previous in range(t):
+                    completed += x[prereq, previous]
                 model.addConstr(
-                    x[c, t] <= (
-                        incoming[p]
-                        + gp.quicksum(
-                            x[p, k] for k in range(t)
-                        )
-                    ),
-                    name=f"prereq_{p}_{c}_{t}"
+                    x[course, t] <= completed,
+                    name=f"prereq_{prereq}_{course}_{t}"
                 )
 
     # ----------------------------------------------
-    # Constraint 4: Maximum semester credit hours.
+    # Constraint 5: Maximum semester credit hours.
     # ----------------------------------------------
 
     for t in semesters:
+        total_hours = 0
+
+        for course in courses:
+            total_hours += catalog[course]["hours"]*x[course, t]
+
         model.addConstr(
-            gp.quicksum(
-                catalog[c]["hours"] * x[c, t]
-                for c in courses
-            ) <= max_hours * y[t],
+            total_hours <= max_hours * y[t],
             name=f"max_hours_{t}"
         )
 
     # ----------------------------------------------
-    # Constraint 5: Semesters must be consecutive.
+    # Constraint 6: Semesters must be consecutive.
     # ----------------------------------------------
 
     for t in range(1, max_semesters):
