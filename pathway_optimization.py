@@ -14,9 +14,77 @@ COURSES = {
         "hours": 5,
         "prereqs": []
     },
-    "STAT3201": {
-        "hours": 4,
+    "CSE1223/1224": {
+        "hours": 3,
+        "prereqs": []
+    },
+    "MATH1152": {
+        "hours": 5,
         "prereqs": ["MATH1151"]
+    },
+    "MATH2568": {
+        "hours": 3,
+        "prereqs": []
+    },
+    "ISE3230": {
+        "hours": 3,
+        "prereqs": ["MATH1152", "MATH2568", "CSE1223/1224"]
+    },
+    "CSE2221": {
+        "hours": 4,
+        "prereqs": ["CSE1223"]
+    },
+    "CSE2231": {
+        "hours": 4,
+        "prereqs": ["CSE2221"]
+    },
+    "CSE2321": {
+        "hours": 3,
+        "prereqs": ["CSE2221", "MATH1151"]
+    },
+    "CSE2421/3430": {
+        "hours": 4,
+        "prereqs": ["CSE2231", "CSE2321"]
+    },
+    "CSE3241": {
+        "hours": 3,
+        "prereqs": ["CSE2231", "CSE2321"]
+    },
+    "CSE3244/5242": {
+        "hours": 3,
+        "prereqs": ["CSE3241", "CSE2421/3430"]
+    },
+    "CSE5243": {
+        "hours": 3,
+        "prereqs": ["CSE3241", "STAT3301"]
+    },
+    "CSE5544/ISE5760": {
+        "hours": 3,
+        "prereqs": ["STAT3301"]
+    },
+    "STAT3201": {
+        "hours": 3,
+        "prereqs": ["MATH1152"]
+    },
+    "STAT3202": {
+        "hours": 4,
+        "prereqs": ["STAT3201"]
+    },
+    "STAT3301": {
+        "hours": 3,
+        "prereqs": ["STAT3202"]
+    },
+    "STAT3302": {
+        "hours": 3,
+        "prereqs": ["STAT3301", "MATH2568"]
+    },
+    "STAT4620": {
+        "hours": 2,
+        "prereqs": ["STAT3302"]
+    },
+    "STAT3303": {
+        "hours": 3,
+        "prereqs": ["STAT3301"]
     },
     "WORLD1": {
         "hours": 4,
@@ -29,6 +97,54 @@ COURSES = {
     "WORLD3": {
         "hours": 4,
         "prereqs": ["WORLD1", "WORLD2"]
+    },
+    "LAUNCH_SEMINAR": {
+        "hours": 1,
+        "prereqs": []
+    },
+    "WRITING_GE": {
+        "hours": 3,
+        "prereqs": []
+    },
+    "MATHEMATICAL_GE": {
+        "hours": 3,
+        "prereqs": []
+    },
+    "PREFARTS_GE": {
+        "hours": 3,
+        "prereqs": []
+    },
+    "HISTORICAL_GE": {
+        "hours": 3,
+        "prereqs": []
+    },
+    "NATURALSCI_GE": {
+        "hours": 4,
+        "prereqs": []
+    },
+    "SOCIAL_GE": {
+        "hours": 3,
+        "prereqs": []
+    },
+    "RACE_GE": {
+        "hours": 3,
+        "prereqs": []
+    },
+    "THEME1": {
+        "hours": 4,
+        "prereqs": []
+    },
+    "THEME2": {
+        "hours": 4,
+        "prereqs": []
+    },
+    "REFLECT_SEMINAR": {
+        "hours": 1,
+        "prereqs": []
+    },
+    "ARTSSCI_SURVEY": {
+        "hours": 1,
+        "prereqs": []
     }
 }
 
@@ -37,9 +153,39 @@ COURSES = {
 # --------------------------------------------------
 
 SHARED_REQUIREMENTS = [
+    "CSE1223/1224",
+    "MATH1152",
+    "MATH2568",
+    "ISE3230",
+    "CSE2221",
+    "CSE2231",
+    "CSE2321",
+    "CSE2421/3430",
+    "CSE3241",
+    "CSE3244/5242",
+    "CSE5243",
+    "CSE5544/ISE5760",
+    "STAT3201",
+    "STAT3202",
+    "STAT3301",
+    "STAT3302",
+    "STAT4620",
+    "STAT3303",
     "WORLD1",
     "WORLD2",
     "WORLD3",
+    "LAUNCH_SEMINAR",
+    "WRITING_GE",
+    "MATHEMATICAL_GE",
+    "PREFARTS_GE",
+    "HISTORICAL_GE",
+    "NATURALSCI_GE",
+    "SOCIAL_GE",
+    "RACE_GE",
+    "THEME1",
+    "THEME2",
+    "REFLECT_SEMINAR",
+    "ARTSSCI_SURVEY"
 ]
 
 # --------------------------------------------------
