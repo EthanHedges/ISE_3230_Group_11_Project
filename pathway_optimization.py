@@ -195,8 +195,16 @@ SHARED_REQUIREMENTS = [
 ELIGIBLE_COURSES = [
     "MATH1151",
     "MATH1152",
-    "STAT3201",
-    "CSE2221",
+    "CSE1223/1224",
+    "BIO1113",
+    "CHEM1110/1210",
+    "WRITING_GE",
+    "MATHEMATICAL_GE",
+    "PREFARTS_GE",
+    "HISTORICAL_GE",
+    "NATURALSCI_GE",
+    "SOCIAL_GE",
+    "RACE_GE",
     "WORLD1",
     "WORLD2",
     "WORLD3"
@@ -228,20 +236,160 @@ SPECIALIZATION_REQUIREMENTS = {
                 "name": "Overview_Research_Methods",
                 "courses": ["COMM3160", "POLISCI4781", "PSYCH2300", "SOCIOL3487"],
                 "choose": 1
+            },
+            {
+                "name": "Electives",
+                "courses": ["ANTHRO5650", "ANTHRO5651", "COMM3263", "ECON4050",
+                            "ECON5410", "ECON5420", "GEOG5200", "GEOG5201",
+                            "GEOG5210", "GEOG5222", "GEOG5223", "GEO5225",
+                            "GEOG5226", "POLISCI3780", "PSYCH4511"],
+                "choose": 3
+            },
+            {
+                "name": "Undergraduate Research",
+                "courses": ["DEPT 4998/4999"],
+                "choose": 1
+            },
+            {
+                "name": "Capstone Course",
+                "courses": ["STAT4911"],
+                "choose": 1
             }
         ]
     },
     # TODO: Make the ones below look like the one above and add the courses.
     # Biomedical
-    1: {},
+    1: { 
+        "required":[],
+        "groups": [
+            {
+                "name": "Biology",
+                "courses": ["BIO1113"],
+                "choose": 1
+            },
+            {
+                "name": "General Chemistry",
+                "courses": ["CHEM1110/1210"],
+                "choose": 1
+            },
+            {
+                "name": "Molecular Genetics",
+                "courses": ["MOLGEN4500/4606"],
+                "choose": 1
+            },
+            {
+                "name": "Bioinformatics",
+                "courses": ["BMI5710"],
+                "choose": 1
+            },
+            {
+                "name": "Public Health Analytics",
+                "courses": ["PUBHLTH5015"],
+                "choose": 1
+            },
+            {
+                "name": "Elective",
+                "courses": ["BMI5730", "BMI5740", "BMI5750", "BMI5760"
+                            "BMI5770", "BMI5780", "PUBHBIO528",
+                            "PUBHEPI5421", "GEOG5226"],
+                "choose": 1
+            }
+        ]
+    },
     # Business
-    2: {},
+    2: {
+        "required":[],
+        "groups": [
+            {
+                "name": "Principles of Microeconmics",
+                "courses": ["ECON2001"],
+                "choose": 1
+            },
+            {
+                "name": "Principles of Microeconmics",
+                "courses": ["ECON2002"],
+                "choose": 1
+            },
+            {
+                "name": "Principles of Microeconmics",
+                "courses": ["ECON2001"],
+                "choose": 1
+            },
+            {
+                "name": "Business Analytics Immersion Course",
+                "courses": ["BUSADM3630.05"],
+                "choose": 1
+            },
+            {
+                "name": "Business Analytics Immersion Project",
+                "courses": ["BUSADM3632.05"],
+                "choose": 1
+            },
+            {
+                "name": "Electives",
+                "courses": ["BUSFIN3120", "BUSFIN3220", "BUSFIN3222", "BUSFIN3250",
+                            "BUSFIN4201", "ACCTMIS200", "ACCTMIS3600", "ACCTMIS4210",
+                            "ACCTMIS4310", "ACCTMIS4650", "BUSML3150", "BUSML3250",
+                            "BUSML4202", "BUSML4210", "BUSML4211", "BUSML4212"
+                            "BUSOBA3230", "BUSOBA4250", "BUSOBA4251", "BUSML3380",
+                            "BUSML4382", "BUSML4368"],
+                "choose": 3
+            }
+        ]
+    },
     # Data Visualization
-    3: {},
+    3: {
+        "required":[],
+        "groups": [
+            {
+                "name": "Information Design",
+                "courses": ["DESIGN5505"],
+                "choose": 1
+            },
+            {
+                "name": "Interactive Arts Media",
+                "courses": ["ACCAD5141"],
+                "choose": 1
+            },
+            {
+                "name": "Trends in Data Visualization",
+                "courses": ["ACCAD5150"],
+                "choose": 1
+            },
+            {
+                "name": "Capstone Course",
+                "courses": ["STAT4911"],
+                "choose": 1
+            }
+        ]
+    },
     # Computational
-    4: {}
+    4: {
+        "required":[],
+        "groups": [
+            {
+                "name": "Introduction to Linguistics",
+                "courses": ["LING2000"],
+                "choose": 1
+            },
+            {
+                "name": "Electives",
+                "courses": ["CSE3461", "CSE4471", "CSE5472/5473", "CSE2331",
+                            "CSE3521", "CSE5245", "CSE5523", "CSE5524",
+                            "CSE5526". "CSE2331", "CSE2431", "CSE3901/3902/3903",
+                            "CSE5245", "CSE5361", "CSE5441", "LNIG5801",
+                            "LING5802", "CSE5525", "LING4100", "LING4200"
+                            "LING4300", "LING4400"],
+                "choose": 4
+            },
+            {
+                "name": "Capstone Course",
+                "courses": ["CSE591X", "STAT4911"],
+                "choose": 1
+            }
+        ]
+    }
 }
-
 
 # --------------------------------------------------
 # Student data structure
