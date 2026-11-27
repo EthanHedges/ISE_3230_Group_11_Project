@@ -626,13 +626,12 @@ def build_model(
     # ----------------------------------------------
 
     for course in required:
-        # build all required courses by semester
-        total = gp.quicksum(x[course, t] for t in semesters)
-        # ensures that a course they came with credit for don't appear.
-        model.addConstr(
-            total == 1 - incoming[course],
-            name=f"required_{course}"
-        )
+        total = 0
+
+        for t in semesters:
+            total += x[course, t]
+
+        model.addConstr(total == 1 - incoming[course])
 
     # ----------------------------------------------
     # Constraint 3: Specialization requirements must
