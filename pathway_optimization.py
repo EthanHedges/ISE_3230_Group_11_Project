@@ -631,7 +631,10 @@ def build_model(
         for t in semesters:
             total += x[course, t]
 
-        model.addConstr(total == 1 - incoming[course])
+        model.addConstr(
+            total == 1 - incoming[course],
+            name=f"required_{course}"        
+        )
 
     # ----------------------------------------------
     # Constraint 3: Specialization requirements must
