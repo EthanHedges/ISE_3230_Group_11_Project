@@ -32,7 +32,7 @@ COURSES = {
     },
     "CSE2221": {
         "hours": 4,
-        "prereqs": ["CSE1223"]
+        "prereqs": ["CSE1223/1224"]
     },
     "CSE2231": {
         "hours": 4,
@@ -376,7 +376,7 @@ SPECIALIZATION_REQUIREMENTS = {
                 "name": "Electives",
                 "courses": ["CSE3461", "CSE4471", "CSE5472/5473", "CSE2331",
                             "CSE3521", "CSE5245", "CSE5523", "CSE5524",
-                            "CSE5526". "CSE2331", "CSE2431", "CSE3901/3902/3903",
+                            "CSE5526", "CSE2331", "CSE2431", "CSE3901/3902/3903",
                             "CSE5245", "CSE5361", "CSE5441", "LNIG5801",
                             "LING5802", "CSE5525", "LING4100", "LING4200"
                             "LING4300", "LING4400"],
@@ -631,7 +631,7 @@ def build_model(
         # ensures that a course they came with credit for don't appear.
         model.addConstr(
             total == 1 - incoming[course],
-            name=f"required_{c}"
+            name=f"required_{course}"
         )
 
     # ----------------------------------------------
@@ -639,12 +639,12 @@ def build_model(
     # be taken unless incoming credit.
     # ----------------------------------------------
 
-    for group in spec_requirements["groups"]:
+    for group in spec_req["groups"]:
         completed = 0
 
         for course in group["courses"]:
             # the incoming courses were done already
-            completed += incoming[courses]
+            completed += incoming[course]
             # group up all the rest
             for t in semesters:
                 completed += x[course, t]
