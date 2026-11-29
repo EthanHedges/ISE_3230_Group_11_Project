@@ -1,14 +1,14 @@
-# ISE_3230_Group_11_Project
+# ISE 3230 Group 11 Project
 
 A repository containing the code and data used to answer our project's problem.
 
 ## Group Members
 
-Lucas Dotson
+Lucas Dotson (dotson.283)
 
-Ethan Hedges
+Ethan Hedges (hedges.163)
 
-Claire Manalo
+Claire Manalo (manalo.18)
 
 ## Requirements
 
