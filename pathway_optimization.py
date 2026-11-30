@@ -242,7 +242,7 @@ COURSES = {
         "hours": 4,
         "prereqs": ["STAT4620"]
     },
-    "BIO1113": { START BIOMEDICAL
+    "BIO1113": { 
         "hours": 4,
         "prereqs": []
     },
@@ -478,109 +478,105 @@ COURSES = {
         "hours": 3,
         "prereqs": []
     },
-    "LING2000": { START COMPUTATIONAL
+    "LING2000": {
         "hours": 3,
         "prereqs": []
-    },
-    "ECE2000": { 
-        "hours": 2,
-        "prereqs": []
-    },
-    "ECE2560": { 
-        "hours": 2,
-        "prereqs": ["ECE2000"]
     },
     "CSE3461": { 
         "hours": 3,
-        "prereqs": ["CSE2421/3430", "ECE2560"]
+        "prereqs": ["CSE2421/3430"]
     },
     "CSE4471": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["CSE2231", "CSE2321"]
     },
     "CSE5472": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["CSE3901/3902/3903", "CSE3461"]
     },
     "CSE5473": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["CSE3461"]
     },
     "CSE2331": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["CSE2231", "CSE2321", "STAT3460"]
+    },
+     "STAT3460": { 
+        "hours": 3,
+        "prereqs": ["MATH1152"]
     },
     "CSE3521": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["CSE2331"]
     },
     "CSE5245": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["CSE2331"]
     },
     "CSE5523": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["CSE3521", "STAT3460", "MATH2568"]
     },
     "CSE5524": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["CSE2331"]
     },
     "CSE5526": { 
         "hours": 3,
-        "prereqs": []
-    },
-    "CSE2331": { 
-        "hours": 3,
-        "prereqs": []
+        "prereqs": ["CSE3521"]
     },
     "CSE2431": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["CSE2421/3430"]
     },
     "CSE3901/3902/3903": { 
         "hours": 4,
-        "prereqs": []
+        "prereqs": ["CSE2231", "CSE2321", "CSE2421/3430"]
     },
     "CSE5245": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["CSE2331"]
     },
     "CSE5361": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["CSE2231", "MATH2568", "MATH1151"]
     },
     "CSE5441": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["CSE2231", "CSE2321", "CSE2421/3430"]
     },
     "LING5801": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["CSE3321"]
     },
     "LING5802": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["LING5801"]
     },
     "CSE5525": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["CSE3521", "STAT3460", "CSE5522"]
+    },
+    "CSE5522": { 
+        "hours": 3,
+        "prereqs": ["CSE3521"]
     },
     "LING4100": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["LING2000"]
     },
     "LING4200": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["LING2000"]
     },
     "LING4300": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["LING2000"]
     },
     "LING4400": { 
         "hours": 3,
-        "prereqs": []
+        "prereqs": ["LING2000"]
     },
     "CSE591X": { 
         "hours": 4,
