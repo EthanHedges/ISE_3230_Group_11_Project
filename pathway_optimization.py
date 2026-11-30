@@ -849,7 +849,7 @@ class Student:
 
 
 # --------------------------------------------------
-# Recursive prerequisite closure
+# Recursive prerequisite checker
 # --------------------------------------------------
 
 def prereq_check(course, catalog):
@@ -857,19 +857,23 @@ def prereq_check(course, catalog):
     current = set()
 
     def visit(current_course):
+        # prevent recursive course requirements
         if current_course in current:
             raise ValueError(
                 f"Prereq recursion {current_course}"
             )
 
+        # don't add a course twice to the pre-reqs
         if current_course in explored:
             return
 
         current.add(current_course)
 
+        # also check the prerequisites of the course that's being added.
         for prereq in catalog[current_course]["prereqs"]:
             visit(prereq)
 
+        # take out the prerequisite to signal it's done and add it to the bundle.
         current.remove(current_course)
         explored.add(current_course)
 
@@ -880,6 +884,16 @@ def prereq_check(course, catalog):
 
 # --------------------------------------------------
 # Generate one student
+# Params:
+# student_id - unique integer for student
+# target_hours - the number of hours the student's
+# incoming credit count should try to reach
+# specialization - integer that denotes one of the
+# specializations
+# catalog - the list of all courses for this program
+# eligible_courses - the list of courses that a
+# student can receive credit for before entering OSU
+# rng - random seeding
 # --------------------------------------------------
 
 def generate_record(
@@ -893,6 +907,8 @@ def generate_record(
     if rng is None:
         rng = random.Random()
 
+    # default to all courses if not defined.
+    # mainly for debugging.
     eligible = (
         list(catalog)
         if eligible_courses is None
@@ -902,6 +918,8 @@ def generate_record(
     selected = set()
     candidate_courses = eligible.copy()
 
+    # shuffle the list of courses the student can receive
+    # credit for.
     rng.shuffle(candidate_courses)
 
     for course in candidate_courses:
@@ -937,6 +955,7 @@ def generate_record(
         else:
             incoming[course] = 0
 
+    # add up all hours a student is entering with.
     total_hours = 0
 
     for c in selected:
@@ -952,6 +971,16 @@ def generate_record(
 
 # --------------------------------------------------
 # Generate a population of students
+# Params:
+# student_count - how many students to generate.
+# credit_levels - list of target hours that the
+# students will be split between for incoming credit.
+# catalog - course list
+# specializations - dictionary of specializations,
+# key is an integer, value is the name.
+# seed - seed for randomization
+# eligible_courses - list of courses that a student
+# can have credit for before entering OSU.
 # --------------------------------------------------
 
 def generate_students(
@@ -962,20 +991,27 @@ def generate_students(
     seed=123456778,
     eligible_courses=None
 ):
+    # Suggested error proofing by GPT-6 during debugging
     if not credit_levels:
         raise ValueError("credit_levels cannot be empty")
 
     if not specializations:
         raise ValueError("specializations cannot be empty")
 
+    # establish the randomizer
     rng = random.Random(seed)
     students = []
 
+    # split the student count across the various target_hours
     students_per_level = student_count // len(credit_levels)
     left_over = student_count % len(credit_levels)
 
+    # target is the number of hours to aim for
     for i, target in enumerate(credit_levels):
 
+        # Give an extra student to the credit levels if
+        # there is an uneven split of students. This
+        # is based on the remainder.
         if i < left_over:
             extra = 1
         else:
@@ -985,10 +1021,12 @@ def generate_students(
 
         for _ in range(level_count):
 
+            # generate a random specialization per student.
             stu_specialization = rng.choice(
                 list(specializations)
             )
 
+            #generate the student.
             student = generate_record(
                 student_id=len(students),
                 target_hours=target,
@@ -998,6 +1036,7 @@ def generate_students(
                 eligible_courses=eligible_courses
             )
 
+            # add the student to the list.
             students.append(student)
 
     return students
@@ -1005,6 +1044,11 @@ def generate_students(
 
 # --------------------------------------------------
 # Build Gurobi optimization model
+# Params:
+# student - student data class
+# catalog - the course catalog in this program
+# max_semesters - stops at 4 years
+# max_hours - maximum hour count per semester.
 # --------------------------------------------------
 
 def build_model(
@@ -1013,11 +1057,13 @@ def build_model(
     max_semesters=8,
     max_hours=18
 ):
+    # initialize model for this student.
     model = gp.Model(
         f"Student_{student.student_id}"
     )
 
     courses = list(catalog)
+    # convert to a list of 1-max_semesters.
     semesters = range(max_semesters)
 
     incoming = student.incoming_credits
@@ -1027,8 +1073,11 @@ def build_model(
         student.specialization
     ]
 
+    # Courses that all students must take.
     required = set(SHARED_REQUIREMENTS)
 
+    # If there are courses that must be taken by a particular
+    # specialization, then add them here.
     required.update(spec_req["required"])
 
     # x[c,t] = 1 if course c is taken in semester t.
@@ -1154,6 +1203,8 @@ def build_model(
 
 # --------------------------------------------------
 # Generate students
+# create a list of students that can be passed
+# to the gurobi optimizer.
 # --------------------------------------------------
 
 students = generate_students(
@@ -1171,55 +1222,52 @@ results = []
 
 for student in students:
 
+    # create the model and optimize.
+
     model, x, y = build_model(student)
 
     model.Params.OutputFlag = 0
     model.optimize()
 
+    # separator and id
     print("-" * 50)
     print(f"Student ID: {student.student_id}")
 
-    print(
-        "Specialization:",
-        SPECIALIZATIONS[student.specialization]
-    )
+    # specialization
+    print("Specialization:", SPECIALIZATIONS[student.specialization])
 
-    print(
-        "Incoming credit hours:",
-        student.credit_hours
-    )
+    # incoming credit
+    print("Incoming credit hours:", student.credit_hours)
 
-    completed = [
-        c for c, value in student.incoming_credits.items()
-        if value == 1
-    ]
+    # list out which courses the student enters with
+    completed = []
+
+    for course in student.incoming_credits:
+        if student.incoming_credits[course] == 1:
+            completed.append(course)
 
     print("Incoming courses:", completed)
 
+    # check optimality and print the results
     if model.Status == GRB.OPTIMAL:
 
         optimal_semesters = int(round(model.ObjVal))
 
-        print(
-            "Optimal semesters:",
-            optimal_semesters
-        )
+        print("Optimal semesters:", optimal_semesters)
 
         schedule = {}
 
         for t in range(8):
+            # courses in a semester
+            scheduled = []
 
-            scheduled = [
-                c for c in COURSES
-                if x[c, t].X > 0.5
-            ]
+            for course in COURSES:
+                if x[course, t].X > 0.5:
+                    scheduled.append(course)
 
-            if scheduled:
+            if len(scheduled) > 0:
                 schedule[t + 1] = scheduled
-
-                print(
-                    f"Semester {t + 1}: {scheduled}"
-                )
+                print(f"Semester {t + 1}: {scheduled}")
 
         results.append({
             "student_id": student.student_id,
@@ -1249,11 +1297,9 @@ for student in students:
 # Summary
 # --------------------------------------------------
 
+# print out the number of semesters each student needed.
 print("\nOptimization complete.")
 print(f"Students processed: {len(results)}")
 
 for result in results:
-    print(
-        f"Student {result['student_id']}: "
-        f"{result['optimal_semesters']} semesters"
-    )
+    print(f"Student {result['student_id']}: {result['optimal_semesters']} semesters")
