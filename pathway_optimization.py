@@ -246,7 +246,7 @@ COURSES = {
         "hours": 4,
         "prereqs": []
     },
-    "CHEM1110": {
+    "CHEM1110/1210": {
         "hours": 5,
         "prereqs": []
     },
@@ -336,7 +336,7 @@ COURSES = {
     },
     "ACCTMIS2300": { 
         "hours": 3,
-        "prereqs": [3]
+        "prereqs": []
     },
     "BUSFIN3222": { 
         "hours": 3,
@@ -582,6 +582,14 @@ COURSES = {
         "hours": 4,
         "prereqs": []
     },
+    "CSE3321": {
+        "hours": 3,
+        "prereqs": ["CSE2231", "CSE2421/3430", "CSE2331", "MATH3345"]
+    },
+    "MATH3345": {
+        "hours": 3,
+        "prereqs": ["CSE2321", "MATHEMATICAL_GE"]
+    }
 }
 
 # --------------------------------------------------
@@ -710,7 +718,7 @@ SPECIALIZATION_REQUIREMENTS = {
             },
             {
                 "name": "Molecular Genetics",
-                "courses": ["MOLGEN4500/4606"],
+                "courses": ["MOLGEN4500"],
                 "choose": 1
             },
             {
@@ -725,7 +733,7 @@ SPECIALIZATION_REQUIREMENTS = {
             },
             {
                 "name": "Elective",
-                "courses": ["BMI5720","BMI5730", "BMI5740", "BMI5750", "BMI5760"
+                "courses": ["BMI5720","BMI5730", "BMI5740", "BMI5750", "BMI5760",
                             "BMI5770", "PUBHEPI5420", "PUBHBIO5280",
                             "PUBHEPI5421", "GEOG5226"],
                 "choose": 1
@@ -761,7 +769,7 @@ SPECIALIZATION_REQUIREMENTS = {
                 "courses": ["BUSFIN3120", "BUSFIN3220", "BUSFIN3222", "BUSFIN3250",
                             "BUSFIN4201", "ACCTMIS2000", "ACCTMIS3600", "ACCTMIS4210",
                             "ACCTMIS4310", "ACCTMIS4650", "ACCTMIS5000", "BUSML3150", "BUSML3250",
-                            "BUSML4202", "BUSML4210", "BUSML4211", "BUSML4212"
+                            "BUSML4202", "BUSML4210", "BUSML4211", "BUSML4212",
                             "BUSOBA3230", "BUSOBA4250", "BUSOBA4251", "BUSML3380",
                             "BUSML4382", "BUSML4386"],
                 "choose": 3
@@ -805,11 +813,11 @@ SPECIALIZATION_REQUIREMENTS = {
             },
             {
                 "name": "Electives",
-                "courses": ["CSE3461", "CSE4471", "CSE5472/5473", "CSE2331",
+                "courses": ["CSE3461", "CSE4471", "CSE5472","CSE5473", "CSE2331",
                             "CSE3521", "CSE5245", "CSE5523", "CSE5524",
                             "CSE5526", "CSE2331", "CSE2431", "CSE3901/3902/3903",
                             "CSE5245", "CSE5361", "CSE5441", "LING5801",
-                            "LING5802", "CSE5525", "LING4100", "LING4200"
+                            "LING5802", "CSE5525", "LING4100", "LING4200",
                             "LING4300", "LING4400"],
                 "choose": 4
             },
@@ -1146,8 +1154,8 @@ def build_model(
 # --------------------------------------------------
 
 students = generate_students(
-    student_count=10,
-    credit_levels=[0, 4, 8, 12, 16, 20, 24, 28, 32],
+    student_count=100,
+    credit_levels=[0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40],
     eligible_courses=list(COURSES)
 )
 
