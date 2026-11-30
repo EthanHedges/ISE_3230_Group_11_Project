@@ -140,7 +140,7 @@ COURSES = {
     },
     "REFLECT_SEMINAR": {
         "hours": 1,
-        "prereqs": []
+        "prereqs": ["LAUNCH_SEMINAR"]
     },
     "ARTSSCI_SURVEY": {
         "hours": 1,
