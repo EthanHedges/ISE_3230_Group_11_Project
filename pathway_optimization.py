@@ -146,27 +146,27 @@ COURSES = {
         "hours": 1,
         "prereqs": []
     },
-     "COMM3160": {
+    "COMM3160": {
         "hours": 4,
         "prereqs": []
     },
-     "POLISCI4781": {
+    "POLISCI4781": {
         "hours": 3,
         "prereqs": ["MATH1151"]
     },
-     "PSYCH2300": {
+    "PSYCH2300": {
         "hours": 3,
         "prereqs": []
     },
-     "SOCIOL3487": {
+    "SOCIOL3487": {
         "hours": 3,
         "prereqs": []
     },
-     "ANTHRO5650": {
+    "ANTHRO5650": {
         "hours": 3,
         "prereqs": []
     },
-     "ANTHRO5651": {
+    "ANTHRO5651": {
         "hours": 3,
         "prereqs": []
     },
@@ -230,7 +230,7 @@ COURSES = {
         "hours": 3,
         "prereqs": ["PSYCH2220"]
     },
-     "SOCIOL4650": {
+    "SOCIOL4650": {
         "hours": 3,
         "prereqs": []
     },
@@ -242,7 +242,7 @@ COURSES = {
         "hours": 4,
         "prereqs": ["STAT4620"]
     },
-    "BIO1113": { 
+    "BIO1113": {
         "hours": 4,
         "prereqs": []
     },
@@ -258,15 +258,15 @@ COURSES = {
         "hours": 3,
         "prereqs": []
     },
-    "MOLGEN4500": { 
+    "MOLGEN4500": {
         "hours": 3,
         "prereqs": ["BIO1113"]
     },
-    "MOLGEN4606": { 
+    "MOLGEN4606": {
         "hours": 4,
         "prereqs": ["BIO1113"]
     },
-    "PUBHLTH5015": { 
+    "PUBHLTH5015": {
         "hours": 3,
         "prereqs": []
     },
@@ -278,15 +278,15 @@ COURSES = {
         "hours": 3,
         "prereqs": []
     },
-    "BMI5740": { 
+    "BMI5740": {
         "hours": 3,
         "prereqs": []
     },
-    "BMI5750": { 
+    "BMI5750": {
         "hours": 3,
         "prereqs": []
     },
-    "BMI5760": { 
+    "BMI5760": {
         "hours": 3,
         "prereqs": []
     },
@@ -294,7 +294,7 @@ COURSES = {
         "hours": 3,
         "prereqs": []
     },
-    "PUBHEPI5420": { 
+    "PUBHEPI5420": {
         "hours": 3,
         "prereqs": []
     },
@@ -310,171 +310,171 @@ COURSES = {
         "hours": 3,
         "prereqs": []
     },
-    "ECON2002": { 
+    "ECON2002": {
         "hours": 3,
         "prereqs": []
     },
-    "BUSADM3630.05": { 
+    "BUSADM3630.05": {
         "hours": 3,
         "prereqs": []
     },
-    "BUSADM3632.05": { 
+    "BUSADM3632.05": {
         "hours": 3,
         "prereqs": []
     },
-    "BUSFIN3120": { 
+    "BUSFIN3120": {
         "hours": 3,
         "prereqs": ["ACCTMIS2000", "ECON2001"]
     },
-    "BUSFIN3220": { 
+    "BUSFIN3220": {
         "hours": 3,
         "prereqs": ["ECON2001", "ECON2002", "ACCTMIS2200"]
     },
-     "ACCTMIS2200": { 
+    "ACCTMIS2200": {
         "hours": 3,
         "prereqs": []
     },
-    "ACCTMIS2300": { 
+    "ACCTMIS2300": {
         "hours": 3,
         "prereqs": []
     },
-    "BUSFIN3222": { 
+    "BUSFIN3222": {
         "hours": 3,
         "prereqs": ["BUSFIN3120", "ACCTMIS2200"]
     },
-    "BUSFIN3250": { 
+    "BUSFIN3250": {
         "hours": 3,
         "prereqs": ["BUSFIN3220"]
     },
-    "BUSFIN4201": { 
+    "BUSFIN4201": {
         "hours": 1.5,
         "prereqs": ["BUSFIN3220", "ACCTMIS2200", "ACCTMIS2300", "BUSMGT2320", "BUSMGT2321"]
     },
-    "BUSMGT2320": { 
+    "BUSMGT2320": {
         "hours": 3,
         "prereqs": []
     },
-    "BUSMGT2321": { 
+    "BUSMGT2321": {
         "hours": 1.5,
         "prereqs": []
     },
-    "ACCTMIS2000": { 
+    "ACCTMIS2000": {
         "hours": 3,
         "prereqs": []
     },
-    "ACCTMIS3600": { 
+    "ACCTMIS3600": {
         "hours": 3,
         "prereqs": ["ACCTMIS3200",  "BUSMHR2292"]
     },
-    "BUSMHR2292": { 
+    "BUSMHR2292": {
         "hours": 3,
         "prereqs": []
     },
-    "ACCTMIS3200": { 
+    "ACCTMIS3200": {
         "hours": 3,
         "prereqs": []
     },
-    "ACCTMIS3201": { 
+    "ACCTMIS3201": {
         "hours": 3,
         "prereqs": ["ACCTMIS3200"]
     },
-    "ACCTMIS4210": { 
+    "ACCTMIS4210": {
         "hours": 3,
         "prereqs": ["ACCTMIS3201", "BUSMHR2292"]
     },
-    "ACCTMIS4310": { 
+    "ACCTMIS4310": {
         "hours": 3,
         "prereqs": ["ACCTMIS3300", "BUSMHR2292"]
     },
-    "ACCTMIS3300": { 
+    "ACCTMIS3300": {
         "hours": 3,
         "prereqs": ["ACCTMIS2300", "BUSMGT2320"]
     },
-    "ACCTMIS4650": { 
+    "ACCTMIS4650": {
         "hours": 3,
         "prereqs": ["CSE3232", "BUSMGT2320"]
     },
-    "CSE3232": { 
+    "CSE3232": {
         "hours": 3,
         "prereqs": ["CSE3241"]
     },
-    "ACCTMIS5000": { 
+    "ACCTMIS5000": {
         "hours": 3,
         "prereqs": ["ISE2040"]
     },
-    "ISE2040": { 
+    "ISE2040": {
         "hours": 2,
         "prereqs": []
     },
-    "BUSML3150": { 
+    "BUSML3150": {
         "hours": 3,
         "prereqs": []
     },
-    "BUSML3250": { 
+    "BUSML3250": {
         "hours": 3,
         "prereqs": ["ECON2001", "ECON2002"]
     },
-    "BUSML4202": { 
+    "BUSML4202": {
         "hours": 3,
-        "prereqs": ["BUSML3250", "ACCTMIS2200", "ACCTMIS2300", "BUSMGT2320", "BUSMHR2292" ]
+        "prereqs": ["BUSML3250", "ACCTMIS2200", "ACCTMIS2300", "BUSMGT2320", "BUSMHR2292"]
     },
-    "BUSML4210": { 
+    "BUSML4210": {
         "hours": 1.5,
         "prereqs": ["BUSML4201", "BUSML4202", "BUSMHR2292"]
     },
-    "BUSML4201": { 
+    "BUSML4201": {
         "hours": 3,
         "prereqs": ["BUSML3250", "ACCTMIS2200", "ACCTMIS2300", "BUSMHR2292"]
     },
-    "BUSML4211": { 
+    "BUSML4211": {
         "hours": 1.5,
         "prereqs": ["BUSML4201", "BUSMHR2292"]
     },
-    "BUSML4212": { 
+    "BUSML4212": {
         "hours": 1.5,
         "prereqs": ["BUSML4201", "BUSML4202", "BUSMHR2292"]
     },
-    "BUSOBA3230": { 
+    "BUSOBA3230": {
         "hours": 3,
         "prereqs": ["ECON2001", "ECON2002"]
     },
-    "BUSOBA4250": { 
+    "BUSOBA4250": {
         "hours": 3,
         "prereqs": ["BUSMGT2320", "BUSMGT2321", "BUSOBA3230", "ACCTMIS2200", "ACCTMIS2300", "BUSMHR2292"]
     },
-    "BUSOBA4251": { 
+    "BUSOBA4251": {
         "hours": 3,
         "prereqs": ["BUSOBA4250"]
     },
-    "BUSML3380": { 
+    "BUSML3380": {
         "hours": 1.5,
         "prereqs": ["ECON2001", "ECON2002"]
     },
-     "BUSML4380": { 
+    "BUSML4380": {
         "hours": 1.5,
         "prereqs": ["BUSML3380"]
     },
-    "BUSML4382": { 
+    "BUSML4382": {
         "hours": 3,
         "prereqs": ["BUSML4380", "BUSMGT2320", "BUSMGT2321", "BUSMHR2292"]
     },
-    "BUSML4380": { 
+    "BUSML4380": {
         "hours": 1.5,
         "prereqs": []
     },
-    "BUSML4386": { 
+    "BUSML4386": {
         "hours": 1.5,
         "prereqs": ["BUSML3380", "ACCTMIS2200", "ACCTMIS2300", "BUSMGT2320", "BUSMGT2321", "BUSMHR2292"]
     },
-    "DESIGN5505": { 
+    "DESIGN5505": {
         "hours": 3,
         "prereqs": []
     },
-    "ACCAD5141": { 
+    "ACCAD5141": {
         "hours": 3,
         "prereqs": []
     },
-    "ACCAD5150": { 
+    "ACCAD5150": {
         "hours": 3,
         "prereqs": []
     },
@@ -482,103 +482,103 @@ COURSES = {
         "hours": 3,
         "prereqs": []
     },
-    "CSE3461": { 
+    "CSE3461": {
         "hours": 3,
         "prereqs": ["CSE2421/3430"]
     },
-    "CSE4471": { 
+    "CSE4471": {
         "hours": 3,
         "prereqs": ["CSE2231", "CSE2321"]
     },
-    "CSE5472": { 
+    "CSE5472": {
         "hours": 3,
         "prereqs": ["CSE3901/3902/3903", "CSE3461"]
     },
-    "CSE5473": { 
+    "CSE5473": {
         "hours": 3,
         "prereqs": ["CSE3461"]
     },
-    "CSE2331": { 
+    "CSE2331": {
         "hours": 3,
         "prereqs": ["CSE2231", "CSE2321", "STAT3460"]
     },
-     "STAT3460": { 
+    "STAT3460": {
         "hours": 3,
         "prereqs": ["MATH1152"]
     },
-    "CSE3521": { 
+    "CSE3521": {
         "hours": 3,
         "prereqs": ["CSE2331"]
     },
-    "CSE5245": { 
+    "CSE5245": {
         "hours": 3,
         "prereqs": ["CSE2331"]
     },
-    "CSE5523": { 
+    "CSE5523": {
         "hours": 3,
         "prereqs": ["CSE3521", "STAT3460", "MATH2568"]
     },
-    "CSE5524": { 
+    "CSE5524": {
         "hours": 3,
         "prereqs": ["CSE2331"]
     },
-    "CSE5526": { 
+    "CSE5526": {
         "hours": 3,
         "prereqs": ["CSE3521"]
     },
-    "CSE2431": { 
+    "CSE2431": {
         "hours": 3,
         "prereqs": ["CSE2421/3430"]
     },
-    "CSE3901/3902/3903": { 
+    "CSE3901/3902/3903": {
         "hours": 4,
         "prereqs": ["CSE2231", "CSE2321", "CSE2421/3430"]
     },
-    "CSE5245": { 
+    "CSE5245": {
         "hours": 3,
         "prereqs": ["CSE2331"]
     },
-    "CSE5361": { 
+    "CSE5361": {
         "hours": 3,
         "prereqs": ["CSE2231", "MATH2568", "MATH1151"]
     },
-    "CSE5441": { 
+    "CSE5441": {
         "hours": 3,
         "prereqs": ["CSE2231", "CSE2321", "CSE2421/3430"]
     },
-    "LING5801": { 
+    "LING5801": {
         "hours": 3,
         "prereqs": ["CSE3321"]
     },
-    "LING5802": { 
+    "LING5802": {
         "hours": 3,
         "prereqs": ["LING5801"]
     },
-    "CSE5525": { 
+    "CSE5525": {
         "hours": 3,
         "prereqs": ["CSE3521", "STAT3460", "CSE5522"]
     },
-    "CSE5522": { 
+    "CSE5522": {
         "hours": 3,
         "prereqs": ["CSE3521"]
     },
-    "LING4100": { 
+    "LING4100": {
         "hours": 3,
         "prereqs": ["LING2000"]
     },
-    "LING4200": { 
+    "LING4200": {
         "hours": 3,
         "prereqs": ["LING2000"]
     },
-    "LING4300": { 
+    "LING4300": {
         "hours": 3,
         "prereqs": ["LING2000"]
     },
-    "LING4400": { 
+    "LING4400": {
         "hours": 3,
         "prereqs": ["LING2000"]
     },
-    "CSE591X": { 
+    "CSE591X": {
         "hours": 4,
         "prereqs": []
     },
@@ -674,7 +674,7 @@ SPECIALIZATIONS = {
 SPECIALIZATION_REQUIREMENTS = {
     # Social_science
     0: {
-        "required":[],
+        "required": [],
         "groups": [
             {
                 "name": "Overview_Research_Methods",
@@ -703,8 +703,8 @@ SPECIALIZATION_REQUIREMENTS = {
     },
     # TODO: Make the ones below look like the one above and add the courses.
     # Biomedical
-    1: { 
-        "required":[],
+    1: {
+        "required": [],
         "groups": [
             {
                 "name": "Biology",
@@ -733,7 +733,7 @@ SPECIALIZATION_REQUIREMENTS = {
             },
             {
                 "name": "Elective",
-                "courses": ["BMI5720","BMI5730", "BMI5740", "BMI5750", "BMI5760",
+                "courses": ["BMI5720", "BMI5730", "BMI5740", "BMI5750", "BMI5760",
                             "BMI5770", "PUBHEPI5420", "PUBHBIO5280",
                             "PUBHEPI5421", "GEOG5226"],
                 "choose": 1
@@ -742,7 +742,7 @@ SPECIALIZATION_REQUIREMENTS = {
     },
     # Business
     2: {
-        "required":[],
+        "required": [],
         "groups": [
             {
                 "name": "Principles of Microeconomics",
@@ -778,7 +778,7 @@ SPECIALIZATION_REQUIREMENTS = {
     },
     # Data Visualization
     3: {
-        "required":[],
+        "required": [],
         "groups": [
             {
                 "name": "Information Design",
@@ -804,7 +804,7 @@ SPECIALIZATION_REQUIREMENTS = {
     },
     # Computational
     4: {
-        "required":[],
+        "required": [],
         "groups": [
             {
                 "name": "Introduction to Linguistics",
@@ -813,7 +813,7 @@ SPECIALIZATION_REQUIREMENTS = {
             },
             {
                 "name": "Electives",
-                "courses": ["CSE3461", "CSE4471", "CSE5472","CSE5473", "CSE2331",
+                "courses": ["CSE3461", "CSE4471", "CSE5472", "CSE5473", "CSE2331",
                             "CSE3521", "CSE5245", "CSE5523", "CSE5524",
                             "CSE5526", "CSE2331", "CSE2431", "CSE3901/3902/3903",
                             "CSE5245", "CSE5361", "CSE5441", "LING5801",
@@ -833,6 +833,7 @@ SPECIALIZATION_REQUIREMENTS = {
 # --------------------------------------------------
 # Student data structure
 # --------------------------------------------------
+
 
 @dataclass
 class Student:
@@ -1072,7 +1073,7 @@ def build_model(
 
         model.addConstr(
             total == 1 - incoming[course],
-            name=f"required_{course}"        
+            name=f"required_{course}"
         )
 
     # ----------------------------------------------
@@ -1156,7 +1157,7 @@ def build_model(
 students = generate_students(
     student_count=100,
     credit_levels=[0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40],
-    eligible_courses=list(COURSES)
+    eligible_courses=ELIGIBLE_COURSES
 )
 
 
